@@ -1,5 +1,9 @@
+import { useParams } from 'react-router-dom';
+
 function Logement() {
-    return <div>Logement</div>
+    const { id } = useParams();
+
+    return <div>Logement {id}</div>
 }
 
 export default Logement;

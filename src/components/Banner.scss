@@ -24,11 +24,22 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: brightness(0.6); // assombrit la photo pour que le texte blanc soit lisible
+  }
+
+  // voile noir à 30 % par-dessus la photo pour que le texte blanc soit lisible
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
   }
 
   &__title {
     position: relative; // passe le texte au-dessus de l'image
+    z-index: 1; // et au-dessus du voile
     color: $white;
     font-size: 48px;
     font-weight: 500;

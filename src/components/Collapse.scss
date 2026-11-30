@@ -1,0 +1,64 @@
+@use 'sass:color';
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.collapse {
+  &__header {
+    position: relative;
+    z-index: 1; // passe la barre au-dessus du contenu qu'elle chevauche
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 10px 20px 10px 15px;
+    border: none;
+    border-radius: 5px;
+    background: $primary;
+    font-family: inherit;
+    cursor: pointer;
+
+    @include mobile {
+      height: 30px;
+      padding: 0 6px 0 10px;
+    }
+  }
+
+  &__title {
+    color: $white;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.426;
+
+    @include mobile {
+      font-size: 13px;
+    }
+  }
+
+  // la flèche du fichier pointe vers la droite : on la tourne vers le haut quand c'est fermé
+  &__arrow {
+    width: 32px;
+    height: 32px;
+    transform: rotate(-90deg);
+    transition: transform 0.3s;
+  }
+
+  &--open &__arrow {
+    transform: rotate(90deg);
+  }
+
+  // le contenu remonte sous la barre pour que ses coins arrondis laissent voir le fond gris
+  &__content {
+    margin-top: -5px;
+    padding: 23px 20px 20px;
+    border-radius: 0 0 5px 5px;
+    background: color.change($grey-light, $alpha: 0.45);
+    color: $black;
+    font-size: 18px;
+    line-height: 1.426;
+
+    @include mobile {
+      padding: 18px 20px 19px;
+      font-size: 12px;
+    }
+  }
+}
