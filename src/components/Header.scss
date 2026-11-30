@@ -1,0 +1,49 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: 40px 100px;
+
+  @include mobile {
+    padding: 20px;
+  }
+
+  &__logo {
+    height: 68px;
+
+    @include mobile {
+      height: 47px;
+    }
+  }
+
+  &__nav {
+    display: flex;
+    gap: 57px;
+
+    @include mobile {
+      gap: 26px;
+    }
+
+    a {
+      color: $black;
+      font-size: 24px;
+      font-weight: 500;
+
+      @include mobile {
+        font-size: 12px;
+        text-transform: uppercase;
+      }
+    }
+
+    // NavLink ajoute automatiquement la classe "active" sur le lien de la page en cours
+    a.active {
+      text-decoration: underline;
+    }
+  }
+}
