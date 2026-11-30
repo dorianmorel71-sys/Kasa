@@ -1,0 +1,49 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.banner {
+  position: relative;
+  height: 223px;
+  border-radius: 25px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @include mobile {
+    height: 111px;
+    border-radius: 10px;
+    justify-content: flex-start;
+    padding: 0 16px;
+  }
+
+  &__image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.6); // assombrit la photo pour que le texte blanc soit lisible
+  }
+
+  &__title {
+    position: relative; // passe le texte au-dessus de l'image
+    color: $white;
+    font-size: 48px;
+    font-weight: 500;
+
+    @include mobile {
+      font-size: 24px;
+    }
+
+    // le <br /> du titre ne sert que sur mobile
+    br {
+      display: none;
+
+      @include mobile {
+        display: inline;
+      }
+    }
+  }
+}
