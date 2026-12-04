@@ -1,0 +1,72 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.carousel {
+  position: relative;
+  height: 415px;
+  border-radius: 25px;
+  overflow: hidden;
+
+  @include mobile {
+    height: 255px;
+    border-radius: 10px;
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+
+    img {
+      display: block;
+      width: 47px;
+      height: 79px;
+
+      @include mobile {
+        width: 12px;
+        height: 20px;
+      }
+    }
+
+    &--left {
+      left: 23px;
+
+      @include mobile {
+        left: 6px;
+      }
+    }
+
+    &--right {
+      right: 23px;
+
+      @include mobile {
+        right: 6px;
+      }
+    }
+  }
+
+  &__counter {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: $white;
+    font-size: 18px;
+    font-weight: 500;
+
+    // le compteur n'apparaît pas sur la maquette mobile
+    @include mobile {
+      display: none;
+    }
+  }
+}

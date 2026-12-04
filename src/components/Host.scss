@@ -1,0 +1,33 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.host {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  &__name {
+    display: flex;
+    flex-direction: column;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.426;
+    text-align: right;
+
+    @include mobile {
+      font-size: 12px;
+    }
+  }
+
+  &__picture {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+
+    @include mobile {
+      width: 32px;
+      height: 32px;
+    }
+  }
+}

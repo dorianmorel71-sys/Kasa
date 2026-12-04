@@ -36,3 +36,15 @@ main {
     padding: 0 20px;
   }
 }
+
+// Message affiché quand l'API ne répond pas (accueil, fiche logement)
+.error {
+  margin: 43px 0 50px;
+  font-size: 18px;
+  text-align: center;
+
+  @include mobile {
+    margin: 22px 0 27px;
+    font-size: 12px;
+  }
+}
