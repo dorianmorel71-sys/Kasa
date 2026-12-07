@@ -7,11 +7,14 @@ function Collapse({ title, children }) {
 
     return (
         <div className={`collapse ${isOpen ? 'collapse--open' : ''}`}>
-            <button className="collapse__header" onClick={() => setIsOpen(!isOpen)}>
+            <button className="collapse__header" onClick={() => setIsOpen(!isOpen)} aria-expanded={isOpen}>
                 <span className="collapse__title">{title}</span>
                 <img src={arrow} alt="" className="collapse__arrow" />
             </button>
-            {isOpen && <div className="collapse__content">{children}</div>}
+            {/* le contenu reste dans la page pour pouvoir animer son ouverture en CSS */}
+            <div className="collapse__content" aria-hidden={!isOpen}>
+                <div className="collapse__inner">{children}</div>
+            </div>
         </div>
     )
 }

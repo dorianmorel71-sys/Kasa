@@ -4,8 +4,6 @@
 
 .collapse {
   &__header {
-    position: relative;
-    z-index: 1; // passe la barre au-dessus du contenu qu'elle chevauche
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -46,23 +44,39 @@
     transform: rotate(90deg);
   }
 
-  // le contenu remonte sous la barre pour que ses coins arrondis laissent voir le fond gris
+  // animation d'ouverture : la ligne de la grille passe de 0fr (hauteur nulle) à 1fr (hauteur du contenu)
+  // le padding vertical s'anime aussi, sinon il resterait visible quand c'est fermé
   &__content {
-    margin-top: -5px;
-    padding: 23px 20px 20px;
+    display: grid;
+    grid-template-rows: 0fr;
+    padding: 0 20px;
     border-radius: 0 0 5px 5px;
     background: color.change($grey-light, $alpha: 0.45);
     color: $black;
     font-size: 18px;
     line-height: 1.426;
+    transition: grid-template-rows 0.3s ease, padding 0.3s ease;
 
     @include mobile {
-      padding: 18px 20px 19px;
       font-size: 12px;
     }
 
     ul {
       list-style: none;
     }
+  }
+
+  &--open &__content {
+    grid-template-rows: 1fr;
+    padding: 18px 20px 20px;
+
+    @include mobile {
+      padding: 13px 20px 19px;
+    }
+  }
+
+  // overflow: hidden cache le texte tant que la ligne n'a pas sa pleine hauteur
+  &__inner {
+    overflow: hidden;
   }
 }
