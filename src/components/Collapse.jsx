@@ -2,8 +2,8 @@ import { useState } from 'react'
 import arrow from '../images/arrow.svg'
 import './Collapse.scss'
 
-function Collapse({ title, children }) {
-    const [isOpen, setIsOpen] = useState(false)
+function Collapse({ title, children, defaultOpen = false }) {
+    const [isOpen, setIsOpen] = useState(defaultOpen)
 
     return (
         <div className={`collapse ${isOpen ? 'collapse--open' : ''}`}>

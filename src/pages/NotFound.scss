@@ -1,0 +1,59 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+// sur la maquette, tous les blocs sont espacés de 139px (113px sur mobile),
+// le header ayant déjà 40px (20px sur mobile) de padding en bas
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 139px;
+  margin: 99px 0 139px;
+  text-align: center;
+
+  @include mobile {
+    gap: 113px;
+    margin: 93px 0 113px;
+  }
+
+  &__code {
+    font-size: 288px;
+    font-weight: 700;
+    line-height: 263px;
+
+    @include mobile {
+      font-size: 96px;
+      line-height: 99px;
+    }
+  }
+
+  &__message {
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 1.426;
+
+    @include mobile {
+      font-size: 18px;
+    }
+
+    // le <br /> du message ne sert que sur mobile (même principe que la bannière)
+    br {
+      display: none;
+
+      @include mobile {
+        display: inline;
+      }
+    }
+  }
+
+  &__link {
+    color: $black;
+    font-size: 18px;
+    font-weight: 500;
+    text-decoration: underline;
+
+    @include mobile {
+      font-size: 14px;
+    }
+  }
+}

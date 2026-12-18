@@ -38,6 +38,12 @@
     height: 32px;
     transform: rotate(-90deg);
     transition: transform 0.3s;
+
+    // la flèche est plus petite sur la maquette mobile
+    @include mobile {
+      width: 21px;
+      height: 21px;
+    }
   }
 
   &--open &__arrow {

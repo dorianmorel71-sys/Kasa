@@ -20,6 +20,7 @@
     text-align: center;
 
     @include mobile {
+      max-width: 120px; // texte sur deux lignes comme sur la maquette mobile
       font-size: 12px;
     }
   }
